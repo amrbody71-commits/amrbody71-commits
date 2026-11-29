@@ -24,6 +24,27 @@ Real-time WebGL, procedural geometry, and live data, usually with no build step 
 
 MSc Management at LSE. First Class BEng in Mechanical Engineering with Management from Manchester.
 
+Hackathons: Build Circuit, London, 28 November 2026 (Pamoja, below). National MedTech Hackathon, 14 November 2026, won with an AI evidence tool for clinicians.
+
+---
+
+### 🩺 [Pamoja](https://github.com/amrbody71-commits/build-circuit)
+
+[![Pamoja](https://raw.githubusercontent.com/amrbody71-commits/build-circuit/hackathon/marketing/shots/01-discharge-and-call.jpg)](https://github.com/amrbody71-commits/build-circuit)
+
+A shared patient record for surgical camps, built in one day at the Build Circuit hackathon in
+London with Abdulrahman Khafagi, a doctor who has worked in hospitals like these. A surgeon records a
+voice note and photographs a paper referral, and the record writes itself. When the patient goes
+home, Pamoja checks on her phone in Swahili. A "fever" answer turns the doctor's screen red and
+finds the nearest hospital. At the end of the camp it writes the impact report for funders.
+
+One-day prototype: every patient is made up, and without API keys each AI call plays a labelled
+sample.
+
+`Next.js` · `Claude` · `ElevenLabs` speech to text and Swahili voice · `Parallel` search · `MediaPipe` on-device face blur
+
+**[Code →](https://github.com/amrbody71-commits/build-circuit)**
+
 ---
 
 ### 🌸 [Spring Bloom](https://github.com/amrbody71-commits/spring-bloom)
