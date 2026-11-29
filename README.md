@@ -28,9 +28,7 @@ Hackathons: Build Circuit, London, 28 November 2026 (Pamoja, below). National Me
 
 ---
 
-### 🩺 [Pamoja](https://github.com/amrbody71-commits/build-circuit)
-
-[![Pamoja](https://raw.githubusercontent.com/amrbody71-commits/build-circuit/hackathon/marketing/shots/01-discharge-and-call.jpg)](https://github.com/amrbody71-commits/build-circuit)
+### 🩺 Pamoja
 
 A shared patient record for surgical camps, built in one day at the Build Circuit hackathon in
 London with Abdulrahman Khafagi, a doctor who has worked in hospitals like these. A surgeon records a
@@ -42,8 +40,6 @@ One-day prototype: every patient is made up, and without API keys each AI call p
 sample.
 
 `Next.js` · `Claude` · `ElevenLabs` speech to text and Swahili voice · `Parallel` search · `MediaPipe` on-device face blur
-
-**[Code →](https://github.com/amrbody71-commits/build-circuit)**
 
 ---
 
