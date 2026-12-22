@@ -1,0 +1,116 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Michroma'; src: url('fonts/Michroma-Regular.ttf'); }
+  @font-face { font-family: 'Geist'; src: url('fonts/Geist.ttf'); font-weight: 100 900; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+  canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .head { position: absolute; left: 4.2vw; right: 4.2vw; top: 3.3vw; display: flex; justify-content: space-between; align-items: baseline; gap: 3vw; }
+  .title { font: 400 2.3vw/1.1 'Michroma', sans-serif; letter-spacing: .05em; color: #fff; white-space: nowrap; }
+  .sub { font: 400 1.5vw/1.4 'Geist', sans-serif; color: #7C88A3; text-align: right; }
+  .labels { position: absolute; left: 0; right: 0; top: 21.6vw; display: grid; }
+  .label { box-sizing: border-box; }
+  .label h3 { margin: 0 0 .6vw; font: 400 1.56vw/1.25 'Michroma', sans-serif; letter-spacing: .04em; color: #F2A22C; }
+  .label p { margin: 0; font: 400 1.62vw/1.42 'Geist', sans-serif; color: #C9D1E4; }
+  .label .fact { margin-top: .55vw; font: 400 1.42vw/1.4 'Geist', sans-serif; color: #7C88A3; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c"></canvas>
+  <div class="head"><div class="title" id="title"></div><div class="sub" id="sub"></div></div>
+  <div class="labels" id="labels"></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const Q = new URLSearchParams(location.search);
+const q = (k, d) => (Q.has(k) ? +Q.get(k) : d);
+const data = await (await fetch('data/rows.json')).json();
+const row = data.rows.find(r => r.id === Q.get('row')) || data.rows[0];
+const items = row.items, n = items.length;
+
+document.querySelector('.head').remove();
+const labels = document.getElementById('labels');
+const FILL = q('fill', 0.8);
+labels.style.gridTemplateColumns = `repeat(${n}, 1fr)`;
+for (const it of items) {
+  const d = document.createElement('div'); d.className = 'label'; d.style.padding = `0 ${(100 / n) * (1 - FILL) / 2}vw`;
+  d.innerHTML = `<h3>${it.name}</h3><p>${it.line}</p>` + (it.fact ? `<div class="fact">${it.fact}</div>` : '');
+  labels.appendChild(d);
+}
+
+const W = innerWidth, H = innerHeight;
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(q('ss', 2)); renderer.setSize(W, H, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x000000);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+
+// orthographic-feeling long lens so the three thirds stay equal for slicing
+const camera = new THREE.PerspectiveCamera(q('fov', 20), W / H, 0.1, 200);
+const camZ = q('cz', 24);
+camera.position.set(0, q('cy', 3.4), camZ); camera.lookAt(0, q('ly', -0.05), 0);
+
+// floor pool
+const fc = document.createElement('canvas'); fc.width = 1024; fc.height = 512;
+const fx = fc.getContext('2d');
+const gr = fx.createRadialGradient(512, 256, 0, 512, 256, 512);
+gr.addColorStop(0, 'rgba(70,50,29,1)'); gr.addColorStop(0.35, 'rgba(30,22,13,1)'); gr.addColorStop(0.75, 'rgba(6,5,3,1)'); gr.addColorStop(1, 'rgba(0,0,0,1)');
+fx.save(); fx.scale(1, 0.5); fx.fillStyle = gr; fx.fillRect(0, 0, 1024, 1024); fx.restore();
+const ftex = new THREE.CanvasTexture(fc); ftex.colorSpace = THREE.SRGBColorSpace;
+const pool = new THREE.Mesh(new THREE.PlaneGeometry(26, 10), new THREE.MeshBasicMaterial({ map: ftex, toneMapped: false }));
+pool.rotation.x = -Math.PI / 2; pool.position.set(0, -0.001, 1.2); scene.add(pool);
+
+const bronze = new THREE.MeshStandardMaterial({ color: 0xb98345, metalness: 1, roughness: 0.28, envMapIntensity: 2.2 });
+scene.add(new THREE.HemisphereLight(0x2a3040, 0x050403, 0.6));
+const keyL = new THREE.DirectionalLight(0xffdcae, 2.2); keyL.position.set(-6, 9, 10); scene.add(keyL);
+
+// visible width at z=0 for this camera, to place n exhibits in equal thirds
+const visH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camZ;
+const visW = visH * (W / H);
+const slot = visW / n;
+const SW = slot * FILL, SH = SW * 9 / 16;      // screen size
+const baseY = q('by', 0.0);
+
+const loader = new THREE.TextureLoader();
+const jobs = items.map(async (it, i) => {
+  const tex = await loader.loadAsync(it.img);
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  // cover-crop to 16:9
+  const ar = tex.image.width / tex.image.height, want = 16 / 9;
+  if (ar > want) { tex.repeat.set(want / ar, 1); tex.offset.set((1 - want / ar) / 2, 0); }
+  else { tex.repeat.set(1, ar / want); tex.offset.set(0, (1 - ar / want) * (it.cropY ?? 0.5)); }
+  const g = new THREE.Group();
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+  screen.position.set(0, baseY + SH / 2, 0.035);
+  const slab = new THREE.Mesh(new THREE.BoxGeometry(SW + 0.09, SH + 0.09, 0.06), bronze);
+  slab.position.set(0, baseY + SH / 2, 0);
+  // floor reflection: flipped copy fading out
+  const rc = document.createElement('canvas'); rc.width = 16; rc.height = 256;
+  const rx = rc.getContext('2d'); const rg = rx.createLinearGradient(0, 0, 0, 256);
+  rg.addColorStop(0, '#000'); rg.addColorStop(0.8, '#000'); rg.addColorStop(0.93, '#0d0d0d'); rg.addColorStop(1, '#2e2e2e');
+  rx.fillStyle = rg; rx.fillRect(0, 0, 16, 256);
+  const refl = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), new THREE.MeshBasicMaterial({ map: tex, alphaMap: new THREE.CanvasTexture(rc), transparent: true, toneMapped: false, depthWrite: false }));
+  refl.scale.y = -1; refl.position.set(0, -(baseY + SH / 2), 0.035);
+  g.add(slab, screen, refl);
+  g.position.x = -visW / 2 + slot * (i + 0.5);
+  g.rotation.y = -(i - (n - 1) / 2) * q('toe', 0.16);
+  scene.add(g);
+});
+await Promise.all(jobs);
+
+window.renderFrame = async () => { renderer.render(scene, camera); };
+window.ready = Promise.resolve();
+await window.renderFrame();
+</script>
+</body>
+</html>

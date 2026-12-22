@@ -1,0 +1,175 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Michroma'; src: url('fonts/Michroma-Regular.ttf'); }
+  @font-face { font-family: 'Geist'; src: url('fonts/Geist.ttf'); font-weight: 100 900; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; }
+  /* type is sized in vw so one layout serves every render size */
+  .name { position: absolute; left: 4.2vw; top: 3.6vw; font: 400 2.55vw/1.18 'Michroma', sans-serif; letter-spacing: .04em; color: #fff; }
+  .site { position: absolute; right: 4.2vw; top: 3.9vw; font: 400 1.18vw/1 'Michroma', sans-serif; letter-spacing: .1em; color: #F2A22C; }
+  .line { position: absolute; left: 4.2vw; bottom: 3.4vw; font: 400 1.62vw/1.35 'Geist', sans-serif; color: #C9D1E4; max-width: 62vw; }
+  .creds { position: absolute; right: 4.2vw; bottom: 3.4vw; font: 400 1.3vw/1.5 'Geist', sans-serif; color: #7C88A3; text-align: right; }
+  body.strip .line { left: 4.2vw; bottom: 2.6vw; font-size: 1.58vw; color: #7C88A3; max-width: 60vw; }
+  body.foot .creds { right: 4.2vw; bottom: auto; top: 50%; transform: translateY(-50%); font-size: 1.5vw; line-height: 1.75; color: #C9D1E4; }
+  body.banner .name { left: 3.6vw; top: 3vw; font-size: 2.05vw; }
+  body.banner .line { left: 3.6vw; top: 8.9vw; bottom: auto; font-size: 1.2vw; max-width: 44vw; color: #C9D1E4; }
+  body.banner .site { left: 3.6vw; right: auto; top: 13.3vw; font-size: .84vw; }
+  body.bare .name, body.bare .site, body.bare .line, body.bare .creds { display: none; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c"></canvas>
+  <div class="name" id="t_name"></div>
+  <div class="site" id="t_site"></div>
+  <div class="line" id="t_line"></div>
+  <div class="creds" id="t_creds"></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { TTFLoader } from 'three/addons/loaders/TTFLoader.js';
+import { Font } from 'three/addons/loaders/FontLoader.js';
+import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { buildProps } from './props.js';
+
+const Q = new URLSearchParams(location.search);
+const q = (k, d) => (Q.has(k) ? +Q.get(k) : d);
+for (const k of ['name', 'site', 'line', 'creds']) { const el = document.getElementById('t_' + k); if (Q.has(k)) el.innerHTML = Q.get(k).replaceAll('|', '<br>'); else el.remove(); }
+const WORD = Q.get('word') || 'ABDEL';
+if (Q.has('strip')) document.body.classList.add('strip');
+if (Q.has('foot')) document.body.classList.add('foot');
+if (Q.has('banner')) document.body.classList.add('banner');
+const W = innerWidth, H = innerHeight;
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(q('ss', 2));          // supersample, the capture scales it back down
+renderer.setSize(W, H, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = q('exp', 1.0);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x000000);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = q('env', 0.42);
+
+const camera = new THREE.PerspectiveCamera(q('fov', 30), W / H, 0.1, 100);
+
+// warm key pool from front-left, cool edge light from behind
+const key = new THREE.SpotLight(0xffdcae, q('key', 520), 46, Math.PI / 7.5, 0.85, 1.5);
+key.position.set(q('kx', -5.5), 10, 10.5); key.target.position.set(q('ktx', 0), 0.6, 1.4); key.angle = q('ka', Math.PI / 7.5);
+key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0005; key.shadow.radius = 7;
+scene.add(key, key.target);
+const rim = new THREE.SpotLight(0x8fbaff, q('rim', 300), 40, Math.PI / 7, 0.9, 1.6);
+rim.position.set(6.5, 6.5, -8.5); rim.target.position.set(0, 1.6, 1.5);
+scene.add(rim, rim.target);
+scene.add(new THREE.HemisphereLight(0x1c2230, 0x050403, 0.5));
+const front = new THREE.DirectionalLight(0xffd9a8, q('front', 1.4)); front.position.set(-2, 3, 12); scene.add(front);
+
+// floor: a painted warm pool that fades to black (lights do not touch it), plus a shadow-only layer
+const fc = document.createElement('canvas'); fc.width = fc.height = 1024;
+const fx = fc.getContext('2d');
+const gr = fx.createRadialGradient(512, 512, 0, 512, 512, 512);
+gr.addColorStop(0, 'rgba(92,66,38,1)'); gr.addColorStop(0.28, 'rgba(46,33,20,1)'); gr.addColorStop(0.62, 'rgba(12,9,6,1)'); gr.addColorStop(1, 'rgba(0,0,0,1)');
+fx.fillStyle = gr; fx.fillRect(0, 0, 1024, 1024);
+const ftex = new THREE.CanvasTexture(fc); ftex.colorSpace = THREE.SRGBColorSpace;
+const pool = new THREE.Mesh(new THREE.PlaneGeometry(34, 26), new THREE.MeshBasicMaterial({ map: ftex, toneMapped: false }));
+pool.rotation.x = -Math.PI / 2; pool.position.set(0.3, 0, 1.6); scene.add(pool);
+const shadowFloor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: 0.72 }));
+shadowFloor.rotation.x = -Math.PI / 2; shadowFloor.position.y = 0.002; shadowFloor.receiveShadow = true; scene.add(shadowFloor);
+
+// bronze letters
+const bronze = new THREE.MeshStandardMaterial({ color: 0xb98345, metalness: q('met', 1), roughness: 0.27, envMapIntensity: q('benv', 2.6) });
+const bronzeSide = new THREE.MeshStandardMaterial({ color: 0x8a5d2b, metalness: q('met', 1), roughness: 0.34, envMapIntensity: q('benv', 2.6) * 0.8 });
+const font = new Font(await new TTFLoader().loadAsync('fonts/Michroma-Regular.ttf'));
+const word = new THREE.Group();
+let x = 0; const size = q('ls', 2.05), depth = q('ld', 1.1), gap = 0.2;
+for (const ch of WORD) {
+  if (ch === ' ') { x += size * 0.55; continue; }
+  const g = new TextGeometry(ch, { font, size, depth, curveSegments: 12, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.035, bevelSegments: 5 });
+  g.computeBoundingBox(); const bb = g.boundingBox;
+  g.translate(-bb.min.x, -bb.min.y, -depth);
+  const m = new THREE.Mesh(g, [bronze, bronzeSide]);
+  m.position.x = x; m.castShadow = true; m.receiveShadow = true; m.userData.w = bb.max.x - bb.min.x; m.userData.h = bb.max.y - bb.min.y;
+  word.add(m); x += m.userData.w + gap;
+}
+const wordW = x - gap;
+const wordPivot = new THREE.Group();
+word.position.set(-wordW / 2, 0, 0);
+wordPivot.add(word); wordPivot.rotation.y = q('wy', -0.2); wordPivot.position.set(q('wx', 0.5), 0, q('wz', -0.6));
+console.log('wordW', WORD, wordW.toFixed(3));
+if (Q.has('fit') || Q.has('k')) { const k = Q.has('k') ? q('k', 1) : q('fit', 10) / wordW; wordPivot.scale.setScalar(k); if (Q.has('left')) wordPivot.position.x = q('left', -10) + (wordW * k) / 2; }
+scene.add(wordPivot);
+
+// avatar, dancing on the spot in front of the word
+const gltf = await new GLTFLoader().loadAsync('assets/shaaban.glb');
+const avatar = gltf.scene;
+avatar.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; if (o.material) o.material.envMapIntensity = 0.6; } });
+let clip = gltf.animations[0];
+if (Q.get('clip') && Q.get('clip') !== 'dance') {
+  const all = await (await fetch('assets/clips.json')).json();
+  clip = THREE.AnimationClip.parse(all.find(c => c.name === Q.get('clip')));
+}
+for (const tr of clip.tracks) { if (tr.name === 'Hips.position') { const v = tr.values, L = v.length; console.log('hips travel', clip.name, 'dx', (v[L-3]-v[0]).toFixed(1), 'dz', (v[L-1]-v[2]).toFixed(1), 'dur', clip.duration.toFixed(2)); } }
+for (const tr of clip.tracks) {                      // drop horizontal root travel
+  if (tr.name === 'Hips.position') { const v = tr.values; for (let k = 0; k < v.length; k += 3) { v[k] = v[0]; v[k + 2] = v[2]; } }
+}
+const mixer = new THREE.AnimationMixer(avatar);
+mixer.clipAction(clip).play();
+mixer.setTime(0); avatar.updateMatrixWorld(true);
+const box0 = new THREE.Box3().setFromObject(avatar);
+const sc = q('ah', 3.7) / (box0.max.y - box0.min.y);
+avatar.scale.setScalar(sc);
+avatar.updateMatrixWorld(true);
+const box1 = new THREE.Box3().setFromObject(avatar);
+avatar.position.x -= (box1.min.x + box1.max.x) / 2; avatar.position.z -= (box1.min.z + box1.max.z) / 2; avatar.position.y -= box1.min.y;
+const rig = new THREE.Group(); rig.add(avatar);
+rig.position.set(q('ax', 0.1), 0, q('az', 2.6)); rig.rotation.y = q('ay', 0.0);
+scene.add(rig);
+const DUR = clip.duration;
+
+const props = buildProps(THREE, { word, wordPivot, wordW, size, depth });
+scene.add(props.group);
+
+const T0 = q('t0', 0), SPAN = q('span', DUR);
+const camBase = new THREE.Vector3(q('cx', -1.5), q('cy', 2.2), q('cz', 13.4));
+const look = new THREE.Vector3(q('lx', 0.2), q('ly', 2.05), q('lz', 0.6));
+const SWAY = q('sway', 0.7);
+pool.position.set(q('px', 0.3), 0, q('pz', 1.6)); pool.scale.set(q('psx', 1), q('psy', 1), 1);
+
+// timeline: LOOP seconds in total. The clip plays from the start; with "travel" the avatar also
+// crosses the frame at a speed that matches its stride, then the shot holds empty until the loop restarts.
+const LOOP = q('loop', SPAN);
+const TRAVEL = Q.has('travel'), X0 = q('travel', -14), SPEED = q('speed', 9.5);
+const baseX = rig.position.x;
+window.renderFrame = async (i, n) => {
+  const u = i / n, t = u * LOOP;
+  if (TRAVEL) { mixer.setTime(t); rig.position.x = X0 + SPEED * t; }
+  else { mixer.setTime(T0 + Math.min(t, SPAN - 1e-3)); rig.position.x = baseX; }
+  props.update(u);
+  const a = Math.sin(u * Math.PI * 2), b = Math.cos(u * Math.PI * 2);
+  camera.position.set(camBase.x + a * SWAY, camBase.y + b * 0.1, camBase.z);
+  camera.lookAt(look);
+  renderer.render(scene, camera);
+};
+window.clipDuration = DUR;
+window.ready = Promise.resolve();
+await window.renderFrame(q('f', 0), q('n', 96));
+</script>
+</body>
+</html>
