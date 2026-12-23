@@ -27,7 +27,7 @@ parts = [
     img('strip-hackathons.webp', '100%', 'Hackathons.'),
     img('winner.webp', '100%', f"Winner. {win['title']}. {win['meta']} {' '.join(win['paras'])} {win['cap']}", win['href']),
     img('pamoja.webp', '100%', f"Pamoja. {rows['pamoja']['title']}. {rows['pamoja']['meta']} {' '.join(rows['pamoja']['paras'])}", rows['pamoja']['href']),
-    img('wellness-crew.webp', '100%', 'Wellness Crew. Four AI coaches in one conversation: Bruce leads, Andy on sleep, Lori on food, Dave on training. Encode Club Wellness Hackathon, London, 5 December 2026. Team build. I made the crew and their 3D cards.', 'https://wellness-crew.vercel.app'),
+    img('wellness-crew.webp', '100%', 'Wellness Crew. Sleep, food and training advice sits in different apps. We put four AI coaches in one chat: Bruce, Andy, Lori and Dave. I built the 3D characters. Encode Club Wellness Hackathon, London, 5 Dec 2026.', 'https://wellness-crew.vercel.app'),
     img('strip-tools.webp', '100%', 'Tools.'),
     wall('tools'), wall('tools2'),
     img('strip-worlds.webp', '100%', 'Worlds.'),
@@ -55,28 +55,28 @@ Every picture above is a link. The short version:
 - Growth and AI at [HAAVN](https://haavn.ai), an AI consultancy started by two ex-Googlers, alongside my master's
 
 **Hackathons**
-- Won the [AWS National MedTech Hackathon 2026]({win['href']}) with a tool I built
-- [Pamoja]({R}pamoja) - a patient record for surgical camps, built at Build Circuit, London
-- [Wellness Crew](https://wellness-crew.vercel.app) - four AI coaches, built at the Encode Club Wellness Hackathon
+- My team won the [AWS National MedTech Hackathon 2026]({win['href']}) with a tool I built
+- [Pamoja]({R}pamoja) - patient records were on paper, so we built an app. Build Circuit, London
+- [Wellness Crew](https://wellness-crew.vercel.app) - four AI coaches in one chat. Encode Club Wellness Hackathon
 - Also built at the Fintech Hackathon and the Encode Club Consumer AI Hackathon
 
 **Tools**
-- [LSE Events]({R}lse-events) - every official LSE calendar on one page
-- [Luma London](https://london-events-d8d4d4.vercel.app) - each week's London tech events on one page
-- [Society Watch](https://lse-society-watch.vercel.app) - what 104 LSE societies posted that you can turn up to
-- [Reminder Plane]({R}airplane-notifier) - a plane tows my next meeting across every monitor
+- [LSE Events]({R}lse-events) - 19 LSE calendars on one page, used by 100+ students
+- [Luma London](https://london-events-d8d4d4.vercel.app) - one page for the week's London tech events
+- [Society Watch](https://lse-society-watch.vercel.app) - 104 LSE societies on one page
+- [Reminder Plane]({R}airplane-notifier) - a plane tows my next meeting's name across every screen
 - [Jumu'ah Manchester](https://manchester-jumuah.vercel.app), [Style.]({R}style), [Receipt Roll]({R}receipt-roll)
 
 **Worlds**
-- [DUAT]({R}duat) - a scroll-driven descent into the Egyptian underworld
+- [DUAT]({R}duat) - my first website, the sun's night journey through the Egyptian underworld
 - [Spring Bloom]({R}spring-bloom) - a published children's book as a 3D pop-up
 - [Our Beautiful Planet]({R}our-beautiful-planet) - 284 live webcams on one globe
 - [Casing]({R}casing), [OMR]({R}omr), [Empty Skies]({R}empty-skies)
 
 **Other**
-- Showed my projects at the first Claude Community London event
+- Showed my projects at Claude Community London
 - Claude Coach - a weekly AI meetup I founded in September 2026
-- [@shaaban__ai]({INSTA}) - short videos on what I build
+- [@shaaban__ai]({INSTA}) - I film what I build and share the prompts
 
 **What I build with**
 - **AI products** - Claude, DSPy, structured outputs, speech and vision

@@ -15,10 +15,10 @@
    "title": "AWS National MedTech Hackathon 2026",
    "meta": "Manchester, 14 November 2026.",
    "paras": [
-    "My tool repeats a guideline committee's evidence update in about 15 minutes. A clinician approves each of four stages.",
-    "Team of four. I built the tool. We won the Prevent track, sponsored by Fujifilm Healthcare UK."
+    "The UK guideline on bleeding after birth uses research up to 2015. So I built a tool that found 3,986 newer papers in about 15 minutes.",
+    "My team won the hackathon with it, and the prize is a trip to Fujifilm's headquarters in Japan."
    ],
-   "cap": "The real tool on a recorded run: 3,986 search hits, 240 papers screened, verdicts for a clinician to approve."
+   "cap": "The real tool, on a recorded run."
   },
   {
    "id": "pamoja",
@@ -30,10 +30,9 @@
    ],
    "tag": "PAMOJA",
    "title": "A patient record for surgical camps",
-   "meta": "Build Circuit, London, 28 November 2026.",
+   "meta": "Built in one day at Build Circuit, London, 28 Nov 2026.",
    "paras": [
-    "A surgeon records a voice note and photographs a referral, and the record writes itself. The patient is then followed home by phone, in Swahili.",
-    "I built the app. A doctor set the brief."
+    "A friend went to Tanzania and showed me how they kept patient records. It was on paper. So we built an app where a surgeon's voice note becomes the record."
    ],
    "cap": ""
   },
@@ -64,16 +63,16 @@
      "name": "LSE EVENTS",
      "img": "shots/lse-events.png",
      "href": "https://github.com/amrbody71-commits/lse-events",
-     "line": "Every official LSE calendar on one page.",
-     "fact": "19 sources, about 130 events a fortnight. Python."
+     "line": "It was a struggle finding events at LSE, so I put them all in one place.",
+     "fact": "19 LSE calendars on one page, used by 100+ students"
     },
     {
      "id": "london",
      "name": "LUMA LONDON",
      "img": "shots/london.png",
      "href": "https://london-events-d8d4d4.vercel.app",
-     "line": "Each week's London tech events on one page, with the ones to apply for before spaces fill.",
-     "fact": "Built from Luma, rebuilt every week. Open to anyone."
+     "line": "London has so many tech events that the good ones get lost. So I built one page for the week.",
+     "fact": "19 sources including Luma, rebuilt every Sunday"
     }
    ]
   },
@@ -85,16 +84,16 @@
      "name": "SOCIETY WATCH",
      "img": "shots/society.png",
      "href": "https://lse-society-watch.vercel.app",
-     "line": "What 104 LSE societies posted that you can turn up to.",
-     "fact": "Shared with my LSE cohort."
+     "line": "LSE societies post on Instagram, so it's easy to miss things. I put 104 of them on one page.",
+     "fact": "My cohort adds events straight to their calendars"
     },
     {
      "id": "airplane",
      "name": "REMINDER PLANE",
      "img": "shots/airplane-notifier.png",
      "href": "https://github.com/amrbody71-commits/airplane-notifier",
-     "line": "A plane tows my next meeting across every monitor.",
-     "fact": "Windows desktop app in Python, 233 tests."
+     "line": "Calendar pop-ups are easy to miss. So a plane tows my next meeting's name across every screen.",
+     "fact": "Windows app in Python, synced with my calendar, 233 tests"
     }
    ]
   },
@@ -106,16 +105,16 @@
      "name": "CLAUDE COMMUNITY",
      "img": "shots/claude-demo.png",
      "href": "https://www.linkedin.com/in/abdelrahman-shaaban1/recent-activity/all/",
-     "line": "Showed my projects at the first Claude Community London event.",
-     "fact": "I also run Claude Coach, a weekly AI meetup I founded."
+     "line": "I showed my projects at Claude Community London and met people who build AI for a living.",
+     "fact": "I also run Claude Coach, a weekly AI meetup I founded"
     },
     {
      "id": "instagram",
      "name": "@SHAABAN__AI",
      "img": "shots/instagram.png",
      "href": "https://www.instagram.com/shaaban__ai/",
-     "line": "Short videos on what I build and the prompts behind it.",
-     "fact": "14 reels, 28,836 views."
+     "line": "I build things with AI, then film them and share the prompts so you can make your own.",
+     "fact": "14 reels, 28,000+ views"
     }
    ]
   },
@@ -132,10 +131,9 @@
    ],
    "tag": "DUAT",
    "title": "The night realm of Giza",
-   "meta": "My first website.",
+   "meta": "Pitched to the Grand Egyptian Museum as a landing page.",
    "paras": [
-    "Scroll, and the sun sets over Giza. You fall into the Egyptian underworld, your heart is weighed, and you climb out at dawn.",
-    "Every pyramid, dune and river is drawn in code. Sent to the Grand Egyptian Museum as a landing-page idea."
+    "My first website, and still the best thing I've made. I'm Egyptian, so I built the sun's night journey through the underworld, and you scroll your way down."
    ],
    "cap": ""
   },
@@ -147,23 +145,23 @@
      "name": "SPRING BLOOM",
      "img": "shots/spring-bloom.jpg",
      "href": "https://github.com/amrbody71-commits/spring-bloom",
-     "line": "A published children's book as a 3D pop-up that reads itself aloud.",
-     "fact": "Made with the authors' permission."
+     "line": "A family friend published a children's book. I made it a 3D pop-up that reads itself aloud.",
+     "fact": "Made with the authors' approval, all 15 spreads narrated"
     },
     {
      "id": "planet",
      "name": "OUR BEAUTIFUL PLANET",
      "img": "shots/our-beautiful-planet.jpg",
      "href": "https://github.com/amrbody71-commits/our-beautiful-planet",
-     "line": "284 live webcams on a globe lit from where the sun really is.",
-     "fact": "Geography checked against the real Earth."
+     "line": "You can watch the world live if you know where to look. I put 284 webcams on one globe.",
+     "fact": "53 countries, lit from where the sun really is right now"
     },
     {
      "id": "casing",
      "name": "CASING",
      "img": "shots/casing.jpg",
      "href": "https://github.com/amrbody71-commits/casing",
-     "line": "Scrub time with your hand. A webcam pinch builds the Great Pyramid.",
+     "line": "Pinch the air in front of a webcam and the Great Pyramid builds itself.",
      "fact": "Hand tracking, no build step."
     }
    ]

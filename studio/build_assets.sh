@@ -18,7 +18,7 @@ case "${1:-all}" in
  duat|all) h=$(height "wall.html?data=data/rows2.json&row=duat"); anim duat "wall.html?data=data/rows2.json&row=duat" 1245 $h 48 6 ;;&
  haavn|all) h=$(height "wall.html?data=data/rows2.json&row=haavn"); still haavn "wall.html?data=data/rows2.json&row=haavn" 1245 $h
    h=$(height "wall.html?data=data/rows2.json&row=pamoja"); still pamoja "wall.html?data=data/rows2.json&row=pamoja" 1245 $h
-   still wellness-crew "cards.html" 1245 690 ;;&
+   still wellness-crew "cards.html" 1245 600 ;;&
  strips|all)
    still strip-hackathons "stage.html?word=HACKATHONS&clip=running&f=3&n=20&ax=8.6&az=1.4&ay=1.2&$S" 1245 250
    still strip-tools "stage.html?word=TOOLS&clip=idle_stand&f=4&n=20&ax=8.6&az=1.4&ay=-0.5&$S" 1245 250
