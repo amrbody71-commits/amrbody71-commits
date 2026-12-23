@@ -27,7 +27,7 @@ parts = [
     img('strip-hackathons.webp', '100%', 'Hackathons.'),
     img('winner.webp', '100%', f"Winner. {win['title']}. {win['meta']} {' '.join(win['paras'])} {win['cap']}", win['href']),
     img('pamoja.webp', '100%', f"Pamoja. {rows['pamoja']['title']}. {rows['pamoja']['meta']} {' '.join(rows['pamoja']['paras'])}", rows['pamoja']['href']),
-    img('wellness-crew.webp', '100%', 'Wellness Crew. Sleep, food and training advice sits in different apps. We put four AI coaches in one chat: Bruce, Andy, Lori and Dave. I built the 3D characters. Encode Club Wellness Hackathon, London, 5 Dec 2026.', 'https://wellness-crew.vercel.app'),
+    img('wellness-crew.webp', '100%', 'Wellness Crew. Sleep, food and training advice sits in different apps. We put four AI coaches in one chat: Bruce, Andy, Lori and Dave. Encode Club Wellness Hackathon, London, 5 Dec 2026.', 'https://wellness-crew.vercel.app'),
     img('strip-tools.webp', '100%', 'Tools.'),
     wall('tools'), wall('tools2'),
     img('strip-worlds.webp', '100%', 'Worlds.'),
