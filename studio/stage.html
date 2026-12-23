@@ -19,6 +19,8 @@
   body.banner .name { left: 3.6vw; top: 3vw; font-size: 2.05vw; }
   body.banner .line { left: 3.6vw; top: 8.9vw; bottom: auto; font-size: 1.2vw; max-width: 44vw; color: #C9D1E4; }
   body.banner .site { left: 3.6vw; right: auto; top: 13.3vw; font-size: .84vw; }
+  body.poster .line { left: 3.6vw; top: 3.4vw; bottom: auto; max-width: 40vw; font: 700 2.75vw/1.06 'Geist', sans-serif; letter-spacing: -.01em; text-transform: uppercase; color: #F2A22C; }
+  body.poster .site { left: 3.6vw; right: auto; top: 16.6vw; font-size: .84vw; color: #C9D1E4; }
   body.bare .name, body.bare .site, body.bare .line, body.bare .creds { display: none; }
 </style>
 <script type="importmap">
@@ -52,6 +54,7 @@ const WORD = Q.get('word') || 'ABDEL';
 if (Q.has('strip')) document.body.classList.add('strip');
 if (Q.has('foot')) document.body.classList.add('foot');
 if (Q.has('banner')) document.body.classList.add('banner');
+if (Q.has('poster')) document.body.classList.add('poster');
 const W = innerWidth, H = innerHeight;
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });

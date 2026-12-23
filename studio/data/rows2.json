@@ -21,25 +21,40 @@
    "cap": "The real tool on a recorded run: 3,986 search hits, 240 papers screened, verdicts for a clinician to approve."
   },
   {
-   "id": "hack",
-   "items": [
-    {
-     "id": "pamoja",
-     "name": "PAMOJA",
-     "img": "shots/pamoja.png",
-     "href": "https://github.com/amrbody71-commits/pamoja",
-     "line": "A patient record for surgical camps that writes itself from a voice note and a photo.",
-     "fact": "Build Circuit, London, 28 Nov. I built the app. A doctor set the brief."
-    },
-    {
-     "id": "wellness",
-     "name": "WELLNESS CREW",
-     "img": "shots/wellness.png",
-     "href": "https://wellness-crew.vercel.app",
-     "line": "Four AI coaches for sleep, food and training, in one conversation.",
-     "fact": "Encode Club Wellness Hackathon, London, 5 Dec. Team build. I made the crew and their 3D cards."
-    }
-   ]
+   "id": "pamoja",
+   "feature": true,
+   "band": 0.47,
+   "href": "https://github.com/amrbody71-commits/pamoja",
+   "frames": [
+    "shots/pamoja.png"
+   ],
+   "tag": "PAMOJA",
+   "title": "A patient record for surgical camps",
+   "meta": "Build Circuit, London, 28 November 2026.",
+   "paras": [
+    "A surgeon records a voice note and photographs a referral, and the record writes itself. The patient is then followed home by phone, in Swahili.",
+    "I built the app. A doctor set the brief."
+   ],
+   "cap": ""
+  },
+  {
+   "id": "haavn",
+   "feature": true,
+   "band": 0.52,
+   "href": "https://haavn.ai",
+   "frames": [
+    "shots/haavn.png"
+   ],
+   "tag": "HAAVN",
+   "title": "Growth and AI",
+   "meta": "London, since September 2026.",
+   "paras": [
+    "Two ex-Googlers left to start an AI consultancy. They taught me all I know about AI.",
+    "Now I work with them in Growth and AI, alongside my master's."
+   ],
+   "cap": "",
+   "center": true,
+   "fill": 0.62
   },
   {
    "id": "tools",
@@ -52,6 +67,19 @@
      "line": "Every official LSE calendar on one page.",
      "fact": "19 sources, about 130 events a fortnight. Python."
     },
+    {
+     "id": "london",
+     "name": "LUMA LONDON",
+     "img": "shots/london.png",
+     "href": "https://london-events-d8d4d4.vercel.app",
+     "line": "Each week's London tech events on one page, with the ones to apply for before spaces fill.",
+     "fact": "Built from Luma, rebuilt every week. Open to anyone."
+    }
+   ]
+  },
+  {
+   "id": "tools2",
+   "items": [
     {
      "id": "society",
      "name": "SOCIETY WATCH",
@@ -71,24 +99,7 @@
    ]
   },
   {
-   "id": "haavn",
-   "feature": true,
-   "band": 0.47,
-   "href": "https://haavn.ai",
-   "frames": [
-    "shots/haavn.png"
-   ],
-   "tag": "HAAVN",
-   "title": "Growth and AI",
-   "meta": "London, since September 2026.",
-   "paras": [
-    "Two ex-Googlers left to start an AI consultancy. They taught me all I know about AI.",
-    "Now I work with them in Growth and AI, alongside my master's."
-   ],
-   "cap": "With founders Sebastian and Mary."
-  },
-  {
-   "id": "teach",
+   "id": "other",
    "items": [
     {
      "id": "claude",
@@ -107,6 +118,26 @@
      "fact": "14 reels, 28,836 views."
     }
    ]
+  },
+  {
+   "id": "duat",
+   "feature": true,
+   "band": 0.47,
+   "href": "https://duat-phi.vercel.app",
+   "frames": [
+    "shots/duat_00.png",
+    "shots/duat_02.png",
+    "shots/duat_07.png",
+    "shots/duat_09.png"
+   ],
+   "tag": "DUAT",
+   "title": "The night realm of Giza",
+   "meta": "My first website.",
+   "paras": [
+    "Scroll, and the sun sets over Giza. You fall into the Egyptian underworld, your heart is weighed, and you climb out at dawn.",
+    "Every pyramid, dune and river is drawn in code. Sent to the Grand Egyptian Museum as a landing-page idea."
+   ],
+   "cap": ""
   },
   {
    "id": "worlds",

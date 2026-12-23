@@ -20,6 +20,8 @@
   .case .meta { font: 400 1.9vw/1.4 'Geist', sans-serif; color: #B9C2D4; }
   .case p { margin: 1.5vw 0 0; font: 400 2.02vw/1.4 'Geist', sans-serif; color: #EEF1F7; }
   .case p.dim { color: #B9C2D4; }
+  .case.center { left: 14vw; right: 14vw; text-align: center; }
+  .case.center .tag { font-size: 3.4vw; }
   .cap { position: absolute; left: 4.2vw; font: 400 1.84vw/1.36 'Geist', sans-serif; color: #9BA6BC; }
 </style>
 <script type="importmap">
@@ -56,7 +58,8 @@ const camera = new THREE.PerspectiveCamera(q('fov', 20), W / BAND, 0.1, 200);
 const camZ = q('cz', 24);
 const visH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camZ, visW = visH * (W / BAND);
 const FILL = row.fill || q('fill', FEATURE ? 0.9 : (n === 2 ? 0.84 : 0.8));
-const slotW = FEATURE ? visW * 0.57 : visW / n;
+const CENTER = !!row.center;
+const slotW = FEATURE ? (CENTER ? visW : visW * 0.57) : visW / n;
 const SW = slotW * FILL, SH = SW * 9 / 16;
 // frame the screens with a little air above and the floor line just under them
 const lift = SH * 0.5 - visH * 0.12;
@@ -102,7 +105,8 @@ for (let i = 0; i < n; i++) {
   const slab = new THREE.Mesh(new THREE.BoxGeometry(SW + 0.09, SH + 0.09, 0.06), bronze); slab.position.set(0, SH / 2, 0); g.add(slab);
   const refl = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), new THREE.MeshBasicMaterial({ map: frames[0], alphaMap: reflAlpha, transparent: true, toneMapped: false, depthWrite: false }));
   refl.scale.y = -1; refl.position.set(0, -SH / 2, 0.035); g.add(refl);
-  if (FEATURE) { g.position.x = -visW / 2 + visW * 0.305; g.rotation.y = q('toe', 0.1); }
+  if (FEATURE && CENTER) { g.position.x = 0; g.rotation.y = 0; }
+  else if (FEATURE) { g.position.x = -visW / 2 + visW * 0.305; g.rotation.y = q('toe', 0.1); }
   else { g.position.x = -visW / 2 + slotW * (i + 0.5); g.rotation.y = -(i - (n - 1) / 2) * q('toe', n === 2 ? 0.1 : 0.16); }
   scene.add(g);
   screens.push({ mats });
@@ -112,7 +116,8 @@ for (let i = 0; i < n; i++) {
 camera.updateMatrixWorld(true); camera.updateProjectionMatrix();
 const floorPx = (1 - (new THREE.Vector3(0, 0, 0.035).project(camera).y + 1) / 2) * BAND;
 if (FEATURE) {
-  const c = document.createElement('div'); c.className = 'case';
+  const c = document.createElement('div'); c.className = 'case' + (CENTER ? ' center' : '');
+  if (CENTER) c.style.top = (floorPx + W * 0.03) + 'px';
   c.innerHTML = `<div class="tag">${row.tag}</div><h2>${row.title}</h2><div class="meta">${row.meta}</div>` + row.paras.map((p, k) => `<p class="${k >= 1 ? 'dim' : ''}">${p}</p>`).join('');
   stage.appendChild(c);
   if (row.cap) { const cap = document.createElement('div'); cap.className = 'cap'; cap.style.top = (floorPx + W * 0.02) + 'px'; cap.style.maxWidth = '54vw'; cap.textContent = row.cap; stage.appendChild(cap); }

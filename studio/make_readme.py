@@ -7,7 +7,7 @@ SITE = 'https://abdelrahmanshaaban.com'
 LINKEDIN = 'https://www.linkedin.com/in/abdelrahman-shaaban1'
 INSTA = 'https://www.instagram.com/shaaban__ai/'
 GH = 'https://github.com/amrbody71-commits'
-NAMES = {'LSE EVENTS': 'LSE Events', 'OMR': 'OMR', 'DUAT': 'DUAT', '@SHAABAN__AI': '@shaaban__ai', 'HAAVN': 'HAAVN'}
+NAMES = {'LSE EVENTS': 'LSE Events', 'LUMA LONDON': 'Luma London', 'OMR': 'OMR', 'DUAT': 'DUAT', '@SHAABAN__AI': '@shaaban__ai', 'HAAVN': 'HAAVN'}
 
 def nice(n):
     return NAMES.get(n, n.title().replace("'S", "'s").replace("'Ah", "'ah"))
@@ -23,16 +23,18 @@ def wall(rid):
 win = rows['winner']
 parts = [
     img('hero.webp', '100%', 'Abdelrahman Shaaban. My 3D avatar dances in front of bronze letters that spell ABDEL. I build AI tools to solve my own problems, then teach people how. Winner, AWS National MedTech Hackathon 2026. Growth and AI at HAAVN. MSc Management, LSE. BEng Mechanical Engineering, Manchester.', SITE),
-    img('strip-hackathons.webp', '100%', 'Hackathons. Each one built in a day.'),
-    img('winner.webp', '100%', f"Winner. {win['title']}. {win['meta']} {' '.join(win['paras'])} {win['cap']}", win['href']),
-    wall('hack'),
-    img('strip-tools.webp', '100%', 'Tools. Built for my own problems. Other people use them now.'),
-    wall('tools'),
-    img('strip-teaching.webp', '100%', 'Teaching. I show people how, in rooms and online.'),
     img('haavn.webp', '100%', "HAAVN. Growth and AI. London, since September 2026. Two ex-Googlers left to start an AI consultancy. They taught me all I know about AI. Now I work with them in Growth and AI, alongside my master's.", 'https://haavn.ai'),
-    wall('teach'),
-    img('strip-worlds.webp', '100%', 'Worlds. Real-time 3D in a browser tab.'),
+    img('strip-hackathons.webp', '100%', 'Hackathons.'),
+    img('winner.webp', '100%', f"Winner. {win['title']}. {win['meta']} {' '.join(win['paras'])} {win['cap']}", win['href']),
+    img('pamoja.webp', '100%', f"Pamoja. {rows['pamoja']['title']}. {rows['pamoja']['meta']} {' '.join(rows['pamoja']['paras'])}", rows['pamoja']['href']),
+    img('wellness-crew.webp', '100%', 'Wellness Crew. Four AI coaches in one conversation: Bruce leads, Andy on sleep, Lori on food, Dave on training. Encode Club Wellness Hackathon, London, 5 December 2026. Team build. I made the crew and their 3D cards.', 'https://wellness-crew.vercel.app'),
+    img('strip-tools.webp', '100%', 'Tools.'),
+    wall('tools'), wall('tools2'),
+    img('strip-worlds.webp', '100%', 'Worlds.'),
+    img('duat.webp', '100%', f"DUAT. {rows['duat']['title']}. {rows['duat']['meta']} {' '.join(rows['duat']['paras'])}", rows['duat']['href']),
     wall('worlds'),
+    img('strip-other.webp', '100%', 'Other.'),
+    wall('other'),
     img('built-with.webp', '100%', 'What I build with. AI products: Claude, DSPy, structured outputs, speech and vision. Web apps: TypeScript, Next.js, React, FastAPI. Data: Python pipelines, SQL (Postgres, SQLite), Supabase, Redis. Desktop: Python, PyQt6, pytest. Automation: agents, command-line tools and scheduled routines in Python and Go. Real-time 3D: three.js, WebGL2, GLSL, MediaPipe. 16 projects live since August 2026, and more on the way.', GH + '?tab=repositories'),
     img('footer.webp', '100%', 'Connect. My avatar waves.', SITE),
     img('sign-0.webp', '25%', 'Signpost: website. abdelrahmanshaaban.com', SITE)
@@ -47,24 +49,42 @@ def L(rid, ids=None):
 
 R = GH + '/'
 text = f"""
-Every picture above is a link. The same in text:
+Every picture above is a link. The short version:
 
-**Hackathons.** My team won the [AWS National MedTech Hackathon 2026]({win['href']}) in Manchester on 14 November, taking the Prevent track sponsored by Fujifilm Healthcare UK. I built the tool. I built [Pamoja]({R}pamoja) at Build Circuit on 28 November with Abdulrahman Khafagi, and [Wellness Crew](https://wellness-crew.vercel.app) at the Encode Club Wellness Hackathon on 5 December in a team. Since October I have also built at the Fintech Hackathon and the Encode Club Consumer AI Hackathon.
+**HAAVN**
+- Growth and AI at [HAAVN](https://haavn.ai), an AI consultancy started by two ex-Googlers, alongside my master's
 
-**Tools.** {', '.join(L('tools'))}, [London Events](https://london-events-d8d4d4.vercel.app), [Jumu'ah Manchester](https://manchester-jumuah.vercel.app), [Style.]({R}style), [Receipt Roll]({R}receipt-roll).
+**Hackathons**
+- Won the [AWS National MedTech Hackathon 2026]({win['href']}) with a tool I built
+- [Pamoja]({R}pamoja) - a patient record for surgical camps, built at Build Circuit, London
+- [Wellness Crew](https://wellness-crew.vercel.app) - four AI coaches, built at the Encode Club Wellness Hackathon
+- Also built at the Fintech Hackathon and the Encode Club Consumer AI Hackathon
 
-**Teaching.** I work in Growth and AI at [HAAVN](https://haavn.ai), an AI consultancy started by two ex-Googlers, alongside my master's. I run Claude Coach, a weekly AI meetup I founded in September 2026. I showed my projects at the first Claude Community London event, and I post short videos at [@shaaban__ai]({INSTA}).
+**Tools**
+- [LSE Events]({R}lse-events) - every official LSE calendar on one page
+- [Luma London](https://london-events-d8d4d4.vercel.app) - each week's London tech events on one page
+- [Society Watch](https://lse-society-watch.vercel.app) - what 104 LSE societies posted that you can turn up to
+- [Reminder Plane]({R}airplane-notifier) - a plane tows my next meeting across every monitor
+- [Jumu'ah Manchester](https://manchester-jumuah.vercel.app), [Style.]({R}style), [Receipt Roll]({R}receipt-roll)
 
-**Worlds.** {', '.join(L('worlds'))}, [DUAT]({R}duat), [OMR]({R}omr), [Empty Skies]({R}empty-skies).
+**Worlds**
+- [DUAT]({R}duat) - a scroll-driven descent into the Egyptian underworld
+- [Spring Bloom]({R}spring-bloom) - a published children's book as a 3D pop-up
+- [Our Beautiful Planet]({R}our-beautiful-planet) - 284 live webcams on one globe
+- [Casing]({R}casing), [OMR]({R}omr), [Empty Skies]({R}empty-skies)
 
-| What I build | With |
-|---|---|
-| AI products | Claude, DSPy, structured outputs, speech and vision |
-| Web apps | TypeScript, Next.js, React, FastAPI |
-| Data | Python pipelines, SQL (Postgres, SQLite), Supabase, Redis |
-| Desktop | Python, PyQt6, pytest |
-| Automation | Agents, command-line tools and scheduled routines in Python and Go |
-| Real-time 3D | three.js, WebGL2, GLSL, MediaPipe |
+**Other**
+- Showed my projects at the first Claude Community London event
+- Claude Coach - a weekly AI meetup I founded in September 2026
+- [@shaaban__ai]({INSTA}) - short videos on what I build
+
+**What I build with**
+- **AI products** - Claude, DSPy, structured outputs, speech and vision
+- **Web apps** - TypeScript, Next.js, React, FastAPI
+- **Data** - Python pipelines, SQL (Postgres, SQLite), Supabase, Redis
+- **Desktop** - Python, PyQt6, pytest
+- **Automation** - agents, command-line tools and scheduled routines in Python and Go
+- **Real-time 3D** - three.js, WebGL2, GLSL, MediaPipe
 
 <sub>The 3D on this page is my own avatar, rendered with three.js.</sub>
 """
@@ -81,6 +101,7 @@ for l in body.split('\n'):
     if l.startswith('|'):
         if set(l) <= set('|- '): continue
         out.append('<tr>' + ''.join(f'<td>{c.strip()}</td>' for c in l.strip('|').split('|')) + '</tr>')
+    elif l.startswith('- '): out.append(f'<li>{l[2:]}</li>')
     elif l and not l.startswith('<'): out.append(f'<p>{l}</p>')
     else: out.append(l)
 body = '\n'.join(out).replace('<tr>', '<table><tr>', 1)

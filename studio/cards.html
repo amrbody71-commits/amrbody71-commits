@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: 'Michroma'; src: url('fonts/Michroma-Regular.ttf'); }
+@font-face { font-family: 'Geist'; src: url('fonts/Geist.ttf'); font-weight: 100 900; }
+html,body{margin:0;background:#000;overflow:hidden}
+#s{position:relative;width:100vw;height:100vh;background:radial-gradient(62% 50% at 50% 50%, #171226 0%, #07060d 55%, #000 100%)}
+.row{position:absolute;left:1.5vw;right:1.5vw;top:0.4vw;display:flex;justify-content:space-between}
+.row img{width:24.6vw;display:block}
+.cap{position:absolute;left:4.2vw;right:4.2vw;bottom:3vw}
+.cap b{display:block;font:400 2.5vw/1.2 'Michroma',sans-serif;letter-spacing:.05em;color:#F2A22C;margin-bottom:.8vw}
+.cap p{margin:0;font:400 2.1vw/1.36 'Geist',sans-serif;color:#EEF1F7}
+.cap span{display:block;margin-top:.6vw;font:400 1.84vw/1.36 'Geist',sans-serif;color:#9BA6BC}
+</style></head><body><div id="s">
+<div class="row"><img src="raw/cardt_bruce.png"><img src="raw/cardt_andy.png"><img src="raw/cardt_lori.png"><img src="raw/cardt_dave.png"></div>
+<div class="cap"><b>WELLNESS CREW</b><p>Four AI coaches in one conversation: Bruce leads, Andy on sleep, Lori on food, Dave on training.</p><span>Encode Club Wellness Hackathon, London, 5 December 2026. Team build. I made the crew and their 3D cards.</span></div>
+</div><script>window.ready=Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));</script></body></html>
