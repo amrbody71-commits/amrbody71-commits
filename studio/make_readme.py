@@ -1,81 +1,99 @@
-# Builds ../profile/README.md (and a local preview page) from data/rows.json
-import json, html, io
-rows = {r['id']: r for r in json.load(open('data/rows.json', encoding='utf-8'))['rows']}
+# Builds ../profile/README.md (and local preview pages) from data/rows2.json
+import json, html, re, sys
+
+ASSETS = sys.argv[1] if len(sys.argv) > 1 else 'assets'
+rows = {r['id']: r for r in json.load(open('data/rows2.json', encoding='utf-8'))['rows']}
 SITE = 'https://abdelrahmanshaaban.com'
+LINKEDIN = 'https://www.linkedin.com/in/abdelrahman-shaaban1'
+INSTA = 'https://www.instagram.com/shaaban__ai/'
+GH = 'https://github.com/amrbody71-commits'
+NAMES = {'LSE EVENTS': 'LSE Events', 'OMR': 'OMR', 'DUAT': 'DUAT', '@SHAABAN__AI': '@shaaban__ai', 'HAAVN': 'HAAVN'}
+
+def nice(n):
+    return NAMES.get(n, n.title().replace("'S", "'s").replace("'Ah", "'ah"))
 
 def img(src, w, alt, href=None):
-    t = f'<img src="assets/{src}" width="{w}" align="top" alt="{html.escape(alt, quote=True)}">'
+    t = f'<img src="{ASSETS}/{src}" width="{w}" align="top" alt="{html.escape(alt, quote=True)}">'
     return f'<a href="{href}">{t}</a>' if href else t
 
 def wall(rid):
-    out = []
-    for i, it in enumerate(rows[rid]['items']):
-        alt = f"{it['name'].title() if it['name'].isupper() else it['name']}. {it['line']} {it['fact']}."
-        out.append(img(f'{rid}-{i}.webp', '33.33%', alt, it['href']))
-    return ''.join(out)
+    items = rows[rid]['items']; w = {2: '50%', 3: '33.33%'}[len(items)]
+    return ''.join(img(f'{rid}-{i}.webp', w, f"{nice(it['name'])}. {it['line']} {it['fact']}", it['href']) for i, it in enumerate(items))
 
+win = rows['winner']
 parts = [
-    img('hero.webp', '100%', 'Abdelrahman Shaaban. My 3D avatar dances in front of bronze letters that spell ABDEL. I build AI tools to solve my own problems, then teach people how. MSc Management at LSE, BEng Mechanical Engineering with Management at Manchester.', SITE),
-    img('sign-0.webp', '25%', 'Signpost: website. abdelrahmanshaaban.com', SITE)
-    + img('sign-1.webp', '25%', 'Signpost: Instagram. @shaaban__ai', 'https://www.instagram.com/shaaban__ai/')
-    + img('sign-2.webp', '25%', 'Signpost: LinkedIn. abdelrahman-shaaban1', 'https://www.linkedin.com/in/abdelrahman-shaaban1')
-    + img('sign-3.webp', '25%', 'Signpost: email. shaaban721@outlook.com', 'mailto:shaaban721@outlook.com'),
-    img('strip-hackathons.webp', '100%', 'Hackathons. Three, each built in a day. My avatar sprints past the word.'),
+    img('hero.webp', '100%', 'Abdelrahman Shaaban. My 3D avatar dances in front of bronze letters that spell ABDEL. I build AI tools to solve my own problems, then teach people how. Winner, AWS National MedTech Hackathon 2026. Growth and AI at HAAVN. MSc Management, LSE. BEng Mechanical Engineering, Manchester.', SITE),
+    img('strip-hackathons.webp', '100%', 'Hackathons. Each one built in a day.'),
+    img('winner.webp', '100%', f"Winner. {win['title']}. {win['meta']} {' '.join(win['paras'])} {win['cap']}", win['href']),
     wall('hack'),
-    img('crew-cards.webp', '100%', 'The Wellness Crew cards: Bruce the head coach, Andy for sleep, Lori for food and Dave for exercise. On the site each card is a 3D hologram you can tilt.', 'https://wellness-crew.vercel.app/viewer/crew-card.html'),
-    img('strip-tools.webp', '100%', 'Tools. Built for my own problems, open for anyone.'),
-    wall('tools1'), wall('tools2'),
-    img('strip-worlds.webp', '100%', 'Worlds. Real-time 3D in a browser tab. My avatar does a backflip.'),
-    wall('worlds1'), wall('worlds2'),
-    img('footer.webp', '100%', 'Connect. My avatar waves. abdelrahmanshaaban.com, linkedin.com/in/abdelrahman-shaaban1, instagram.com/shaaban__ai, shaaban721@outlook.com', SITE),
+    img('strip-tools.webp', '100%', 'Tools. Built for my own problems. Other people use them now.'),
+    wall('tools'),
+    img('strip-teaching.webp', '100%', 'Teaching. I show people how, in rooms and online.'),
+    img('haavn.webp', '100%', "HAAVN. Growth and AI. London, since September 2026. Two ex-Googlers left to start an AI consultancy. They taught me all I know about AI. Now I work with them in Growth and AI, alongside my master's.", 'https://haavn.ai'),
+    wall('teach'),
+    img('strip-worlds.webp', '100%', 'Worlds. Real-time 3D in a browser tab.'),
+    wall('worlds'),
+    img('built-with.webp', '100%', 'What I build with. AI products: Claude, DSPy, structured outputs, speech and vision. Web apps: TypeScript, Next.js, React, FastAPI. Data: Python pipelines, SQL (Postgres, SQLite), Supabase, Redis. Desktop: Python, PyQt6, pytest. Automation: agents, command-line tools and scheduled routines in Python and Go. Real-time 3D: three.js, WebGL2, GLSL, MediaPipe. 16 projects live since August 2026, and more on the way.', GH + '?tab=repositories'),
+    img('footer.webp', '100%', 'Connect. My avatar waves.', SITE),
+    img('sign-0.webp', '25%', 'Signpost: website. abdelrahmanshaaban.com', SITE)
+    + img('sign-1.webp', '25%', 'Signpost: Instagram. @shaaban__ai', INSTA)
+    + img('sign-2.webp', '25%', 'Signpost: LinkedIn. abdelrahman-shaaban1', LINKEDIN)
+    + img('sign-3.webp', '25%', 'Signpost: email. shaaban721@outlook.com', 'mailto:shaaban721@outlook.com'),
 ]
 column = '<p>' + ''.join(parts) + '</p>'
 
-def links(rid_list):
-    out = []
-    for rid in rid_list:
-        for it in rows[rid]['items']:
-            nm = it['name'].title() if it['name'].isupper() else it['name']
-            nm = {'Lse Events': 'LSE Events', 'Omr': 'OMR', 'Duat': 'DUAT', "Jumu'Ah Manchester": "Jumu'ah Manchester"}.get(nm, nm)
-            out.append(f"[{nm}]({it['href']})")
-    return out
+def L(rid, ids=None):
+    return [f"[{nice(it['name'])}]({it['href']})" for it in rows[rid]['items'] if ids is None or it['id'] in ids]
 
+R = GH + '/'
 text = f"""
-<p align="center">
-<a href="{SITE}"><b>abdelrahmanshaaban.com</b></a>
-&nbsp;·&nbsp;
-<a href="https://www.linkedin.com/in/abdelrahman-shaaban1">LinkedIn</a>
-&nbsp;·&nbsp;
-<a href="https://www.instagram.com/shaaban__ai/">@shaaban__ai</a>
-&nbsp;·&nbsp;
-<a href="mailto:shaaban721@outlook.com">shaaban721@outlook.com</a>
-</p>
+Every picture above is a link. The same in text:
 
-Every picture above is a link. The same list in text:
+**Hackathons.** My team won the [AWS National MedTech Hackathon 2026]({win['href']}) in Manchester on 14 November, taking the Prevent track sponsored by Fujifilm Healthcare UK. I built the tool. I built [Pamoja]({R}pamoja) at Build Circuit on 28 November with Abdulrahman Khafagi, and [Wellness Crew](https://wellness-crew.vercel.app) at the Encode Club Wellness Hackathon on 5 December in a team. Since October I have also built at the Fintech Hackathon and the Encode Club Consumer AI Hackathon.
 
-**Hackathons.** [Guideline top-up](https://gtg-evidence-top-up.vercel.app) won the National MedTech Hackathon in Manchester on 14 November 2026. [Pamoja](https://github.com/amrbody71-commits/pamoja) was built at Build Circuit in London on 28 November 2026 with Abdulrahman Khafagi. [Wellness Crew](https://wellness-crew.vercel.app) was built at the Encode Club Wellness Hackathon in London on 5 December 2026.
+**Tools.** {', '.join(L('tools'))}, [London Events](https://london-events-d8d4d4.vercel.app), [Jumu'ah Manchester](https://manchester-jumuah.vercel.app), [Style.]({R}style), [Receipt Roll]({R}receipt-roll).
 
-**Tools.** {', '.join(links(['tools1', 'tools2']))}, [Receipt Roll](https://github.com/amrbody71-commits/receipt-roll).
+**Teaching.** I work in Growth and AI at [HAAVN](https://haavn.ai), an AI consultancy started by two ex-Googlers, alongside my master's. I run Claude Coach, a weekly AI meetup I founded in September 2026. I showed my projects at the first Claude Community London event, and I post short videos at [@shaaban__ai]({INSTA}).
 
-**Worlds.** {', '.join(links(['worlds1', 'worlds2']))}.
+**Worlds.** {', '.join(L('worlds'))}, [DUAT]({R}duat), [OMR]({R}omr), [Empty Skies]({R}empty-skies).
 
-<sub>The 3D on this page is my own avatar, rendered with three.js. Guideline top-up and Wellness Crew were team builds.</sub>
+| What I build | With |
+|---|---|
+| AI products | Claude, DSPy, structured outputs, speech and vision |
+| Web apps | TypeScript, Next.js, React, FastAPI |
+| Data | Python pipelines, SQL (Postgres, SQLite), Supabase, Redis |
+| Desktop | Python, PyQt6, pytest |
+| Automation | Agents, command-line tools and scheduled routines in Python and Go |
+| Real-time 3D | three.js, WebGL2, GLSL, MediaPipe |
+
+<sub>The 3D on this page is my own avatar, rendered with three.js.</sub>
 """
 readme = column + '\n' + text
-assert '\u2014' not in readme
+assert '\u2014' not in readme and 'First Class' not in readme
 open('../profile/README.md', 'w', encoding='utf-8', newline='\n').write(readme)
 
 # local preview that mimics the GitHub README column
 body = text
-import re
 body = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', body)
 body = re.sub(r'\[(.+?)\]\((.+?)\)', r'<a href="\2">\1</a>', body)
-body = '\n'.join(f'<p>{l}</p>' if l and not l.startswith('<') and not l.startswith('&') else l for l in body.split('\n'))
+out = []
+for l in body.split('\n'):
+    if l.startswith('|'):
+        if set(l) <= set('|- '): continue
+        out.append('<tr>' + ''.join(f'<td>{c.strip()}</td>' for c in l.strip('|').split('|')) + '</tr>')
+    elif l and not l.startswith('<'): out.append(f'<p>{l}</p>')
+    else: out.append(l)
+body = '\n'.join(out).replace('<tr>', '<table><tr>', 1)
+body = re.sub(r'(</tr>)(?![\s\S]*</tr>)', r'\1</table>', body)
 page = f"""<!doctype html><meta charset="utf-8"><style>
 body{{margin:0;background:BG;font:16px/1.5 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:FG}}
-.box{{width:838px;margin:24px auto;padding:24px 32px;border:1px solid BD;border-radius:6px}}
+.box{{width:WIDTHpx;margin:24px auto;padding:24px 32px;border:1px solid BD;border-radius:6px;box-sizing:content-box}}
 img{{max-width:100%;box-sizing:content-box}} a{{color:#0969da}} p{{margin:0 0 16px}} sub{{font-size:12px;color:#59636e}}
+table{{border-collapse:collapse;margin-bottom:16px}} td{{border:1px solid BD;padding:6px 13px}}
 </style><div class="box">{column}{body}</div>"""
-open('../profile/_preview_light.html', 'w', encoding='utf-8').write(page.replace('BG', '#fff').replace('FG', '#1f2328').replace('BD', '#d1d9e0'))
-open('../profile/_preview_dark.html', 'w', encoding='utf-8').write(page.replace('BG', '#0d1117').replace('FG', '#f0f6fc').replace('BD', '#3d444d').replace('#0969da', '#4493f8'))
+def w(name, bg, fg, bd, width):
+    open(f'../profile/{name}', 'w', encoding='utf-8').write(page.replace('BG', bg).replace('FG', fg).replace('BD', bd).replace('WIDTH', str(width)))
+w('_preview_light.html', '#fff', '#1f2328', '#d1d9e0', 846)
+w('_preview_dark.html', '#0d1117', '#f0f6fc', '#3d444d', 846)
+w('_preview_phone.html', '#fff', '#1f2328', '#d1d9e0', 343)
 print('README bytes', len(readme))

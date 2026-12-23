@@ -1,0 +1,141 @@
+{
+ "rows": [
+  {
+   "id": "winner",
+   "feature": true,
+   "band": 0.47,
+   "href": "https://gtg-evidence-top-up.vercel.app",
+   "frames": [
+    "shots/win_2.png",
+    "shots/win_3.png",
+    "shots/win_0.png",
+    "shots/win_1.png"
+   ],
+   "tag": "WINNER",
+   "title": "AWS National MedTech Hackathon 2026",
+   "meta": "Manchester, 14 November 2026.",
+   "paras": [
+    "My tool repeats a guideline committee's evidence update in about 15 minutes. A clinician approves each of four stages.",
+    "Team of four. I built the tool. We won the Prevent track, sponsored by Fujifilm Healthcare UK."
+   ],
+   "cap": "The real tool on a recorded run: 3,986 search hits, 240 papers screened, verdicts for a clinician to approve."
+  },
+  {
+   "id": "hack",
+   "items": [
+    {
+     "id": "pamoja",
+     "name": "PAMOJA",
+     "img": "shots/pamoja.png",
+     "href": "https://github.com/amrbody71-commits/pamoja",
+     "line": "A patient record for surgical camps that writes itself from a voice note and a photo.",
+     "fact": "Build Circuit, London, 28 Nov. I built the app. A doctor set the brief."
+    },
+    {
+     "id": "wellness",
+     "name": "WELLNESS CREW",
+     "img": "shots/wellness.png",
+     "href": "https://wellness-crew.vercel.app",
+     "line": "Four AI coaches for sleep, food and training, in one conversation.",
+     "fact": "Encode Club Wellness Hackathon, London, 5 Dec. Team build. I made the crew and their 3D cards."
+    }
+   ]
+  },
+  {
+   "id": "tools",
+   "items": [
+    {
+     "id": "lse-events",
+     "name": "LSE EVENTS",
+     "img": "shots/lse-events.png",
+     "href": "https://github.com/amrbody71-commits/lse-events",
+     "line": "Every official LSE calendar on one page.",
+     "fact": "19 sources, about 130 events a fortnight. Python."
+    },
+    {
+     "id": "society",
+     "name": "SOCIETY WATCH",
+     "img": "shots/society.png",
+     "href": "https://lse-society-watch.vercel.app",
+     "line": "What 104 LSE societies posted that you can turn up to.",
+     "fact": "Shared with my LSE cohort."
+    },
+    {
+     "id": "airplane",
+     "name": "REMINDER PLANE",
+     "img": "shots/airplane-notifier.png",
+     "href": "https://github.com/amrbody71-commits/airplane-notifier",
+     "line": "A plane tows my next meeting across every monitor.",
+     "fact": "Windows desktop app in Python, 233 tests."
+    }
+   ]
+  },
+  {
+   "id": "haavn",
+   "feature": true,
+   "band": 0.47,
+   "href": "https://haavn.ai",
+   "frames": [
+    "shots/haavn.png"
+   ],
+   "tag": "HAAVN",
+   "title": "Growth and AI",
+   "meta": "London, since September 2026.",
+   "paras": [
+    "Two ex-Googlers left to start an AI consultancy. They taught me all I know about AI.",
+    "Now I work with them in Growth and AI, alongside my master's."
+   ],
+   "cap": "With founders Sebastian and Mary."
+  },
+  {
+   "id": "teach",
+   "items": [
+    {
+     "id": "claude",
+     "name": "CLAUDE COMMUNITY",
+     "img": "shots/claude-demo.png",
+     "href": "https://www.linkedin.com/in/abdelrahman-shaaban1/recent-activity/all/",
+     "line": "Showed my projects at the first Claude Community London event.",
+     "fact": "I also run Claude Coach, a weekly AI meetup I founded."
+    },
+    {
+     "id": "instagram",
+     "name": "@SHAABAN__AI",
+     "img": "shots/instagram.png",
+     "href": "https://www.instagram.com/shaaban__ai/",
+     "line": "Short videos on what I build and the prompts behind it.",
+     "fact": "14 reels, 28,836 views."
+    }
+   ]
+  },
+  {
+   "id": "worlds",
+   "items": [
+    {
+     "id": "spring-bloom",
+     "name": "SPRING BLOOM",
+     "img": "shots/spring-bloom.jpg",
+     "href": "https://github.com/amrbody71-commits/spring-bloom",
+     "line": "A published children's book as a 3D pop-up that reads itself aloud.",
+     "fact": "Made with the authors' permission."
+    },
+    {
+     "id": "planet",
+     "name": "OUR BEAUTIFUL PLANET",
+     "img": "shots/our-beautiful-planet.jpg",
+     "href": "https://github.com/amrbody71-commits/our-beautiful-planet",
+     "line": "284 live webcams on a globe lit from where the sun really is.",
+     "fact": "Geography checked against the real Earth."
+    },
+    {
+     "id": "casing",
+     "name": "CASING",
+     "img": "shots/casing.jpg",
+     "href": "https://github.com/amrbody71-commits/casing",
+     "line": "Scrub time with your hand. A webcam pinch builds the Great Pyramid.",
+     "fact": "Hand tracking, no build step."
+    }
+   ]
+  }
+ ]
+}
