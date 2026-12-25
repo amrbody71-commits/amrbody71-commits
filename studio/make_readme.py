@@ -7,7 +7,7 @@ SITE = 'https://abdelrahmanshaaban.com'
 LINKEDIN = 'https://www.linkedin.com/in/abdelrahman-shaaban1'
 INSTA = 'https://www.instagram.com/shaaban__ai/'
 GH = 'https://github.com/amrbody71-commits'
-NAMES = {'LSE EVENTS': 'LSE Events', 'LUMA LONDON': 'Luma London', 'OMR': 'OMR', 'DUAT': 'DUAT', '@SHAABAN__AI': '@shaaban__ai', 'HAAVN': 'HAAVN'}
+NAMES = {'LSE EVENTS': 'LSE Events', 'OMR': 'OMR', 'DUAT': 'DUAT', '@SHAABAN__AI': '@shaaban__ai', 'HAAVN': 'HAAVN'}
 
 def nice(n):
     return NAMES.get(n, n.title().replace("'S", "'s").replace("'Ah", "'ah"))
@@ -62,7 +62,7 @@ Every picture above is a link. The short version:
 
 **Tools**
 - [LSE Events]({R}lse-events) - 19 LSE calendars on one page, used by 100+ students
-- [Luma London](https://london-events-d8d4d4.vercel.app) - one page for the week's London tech events
+- [London Tech Events](https://london-events-d8d4d4.vercel.app) - cool tech events from Luma, Meetup and company event websites, all in one place
 - [Society Watch](https://lse-society-watch.vercel.app) - 104 LSE societies on one page
 - [Reminder Plane]({R}airplane-notifier) - a plane tows my next meeting's name across every screen
 - [Jumu'ah Manchester](https://manchester-jumuah.vercel.app), [Style.]({R}style), [Receipt Roll]({R}receipt-roll)

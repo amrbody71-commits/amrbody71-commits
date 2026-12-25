@@ -68,11 +68,11 @@
     },
     {
      "id": "london",
-     "name": "LUMA LONDON",
+     "name": "LONDON TECH EVENTS",
      "img": "shots/london.png",
      "href": "https://london-events-d8d4d4.vercel.app",
-     "line": "London has so many tech events that the good ones get lost. So I built one page for the week.",
-     "fact": "19 sources including Luma, rebuilt every Sunday"
+     "line": "Aggregates cool tech events from Luma, Meetup and individual company event websites into one place, so we never miss a tech event.",
+     "fact": "19 sources, rebuilt every Sunday"
     }
    ]
   },
